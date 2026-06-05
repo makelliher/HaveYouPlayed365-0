@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Build the ultimate life roster and see if you can go 365-0" />
+  <title>365-0</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0a0a0f;
+      --surface: #13131a;
+      --border: #1f1f2e;
+      --accent: #f5c518;
+      --accent2: #e05c1a;
+      --text: #f0f0f0;
+      --muted: #6b6b80;
+      --card: #17171f;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Subtle grid texture */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(245,197,24,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(245,197,24,0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .wrapper {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 680px;
+      padding: 0 20px 60px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* ── HEADER ── */
+    header {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 0 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 48px;
+    }
+
+    .logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem;
+      letter-spacing: 2px;
+      color: var(--accent);
+      text-shadow: 0 0 20px rgba(245,197,24,0.4);
+    }
+
+    .header-links {
+      display: flex;
+      gap: 20px;
+    }
+
+    .header-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    .header-links a:hover { color: var(--text); }
+
+    /* ── HERO ── */
+    .hero {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--accent2);
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(3.2rem, 12vw, 5.5rem);
+      line-height: 0.92;
+      letter-spacing: 3px;
+      color: var(--text);
+      margin-bottom: 16px;
+    }
+
+    .hero h1 span {
+      color: var(--accent);
+      text-shadow: 0 0 40px rgba(245,197,24,0.5);
+    }
+
+    .hero-sub {
+      font-size: 1rem;
+      color: var(--muted);
+      max-width: 380px;
+      margin: 0 auto 32px;
+      line-height: 1.6;
+    }
+
+    /* ── GAME MODES ── */
+    .modes {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      width: 100%;
+      margin-bottom: 36px;
+    }
+
+    .mode-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 22px 20px;
+      cursor: pointer;
+      transition: border-color 0.2s, transform 0.15s, box-shadow 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .mode-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+
+    .mode-card:hover {
+      border-color: rgba(245,197,24,0.3);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+    }
+
+    .mode-card:hover::before { opacity: 1; }
+
+    .mode-label {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .mode-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.4rem;
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+    }
+
+    .mode-desc {
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* ── PLAY BUTTON ── */
+    .play-btn {
+      background: var(--accent);
+      color: #0a0a0f;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.5rem;
+      letter-spacing: 3px;
+      border: none;
+      border-radius: 8px;
+      padding: 18px 56px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+      box-shadow: 0 0 0 rgba(245,197,24,0);
+      margin-bottom: 14px;
+    }
+
+    .play-btn:hover {
+      background: #ffd438;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba(245,197,24,0.35);
+    }
+
+    .play-btn:active { transform: translateY(0); }
+
+    .play-hint {
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    /* ── STATS BAR ── */
+    .stats-bar {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      margin: 40px 0;
+    }
+
+    .stat-cell {
+      background: var(--surface);
+      padding: 18px;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem;
+      color: var(--accent);
+      letter-spacing: 1px;
+    }
+
+    .stat-label {
+      font-size: 0.68rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-top: 2px;
+    }
+
+    /* ── PUNCHLINE OVERLAY ── */
+    .overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.85);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(6px);
+    }
+
+    .overlay.active { display: flex; }
+
+    .punchline-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 56px 48px;
+      text-align: center;
+      max-width: 420px;
+      width: 90%;
+      animation: popIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+      position: relative;
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.7); opacity: 0; }
+      to   { transform: scale(1);   opacity: 1; }
+    }
+
+    .punchline-icon {
+      font-size: 3.5rem;
+      margin-bottom: 20px;
+      display: block;
+      animation: spin 0.6s ease-out 0.3s both;
+    }
+
+    @keyframes spin {
+      from { transform: rotate(-15deg) scale(0.8); }
+      to   { transform: rotate(0deg) scale(1); }
+    }
+
+    .punchline-card h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.1rem;
+      letter-spacing: 3px;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .punchline-msg {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.6rem, 10vw, 4rem);
+      color: var(--accent);
+      line-height: 1;
+      letter-spacing: 2px;
+      text-shadow: 0 0 40px rgba(245,197,24,0.4);
+      margin-bottom: 8px;
+    }
+
+    .punchline-sub {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 32px;
+      line-height: 1.6;
+    }
+
+    .close-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.78rem;
+      letter-spacing: 1px;
+      padding: 10px 24px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .close-btn:hover { color: var(--text); border-color: var(--muted); }
+
+    /* ── FOOTER ── */
+    footer {
+      width: 100%;
+      border-top: 1px solid var(--border);
+      padding-top: 24px;
+      text-align: center;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .footer-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.75rem;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover { color: var(--text); }
+
+    .footer-copy {
+      font-size: 0.7rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    @media (max-width: 480px) {
+      .modes { grid-template-columns: 1fr; }
+      .punchline-card { padding: 40px 28px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+
+    <header>
+      <div class="logo">365-0</div>
+      <nav class="header-links">
+        <a href="#" onclick="showOverlay(); return false;">How to Play</a>
+        <a href="#">Leaderboard</a>
+        <a href="#">About</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <p class="hero-eyebrow">The Ultimate Challenge</p>
+      <h1>Have you played<br /><span>365-0?</span></h1>
+      <p class="hero-sub">Build the ultimate roster and see if you can go undefeated — every single day of the year.</p>
+    </section>
+
+    <div class="modes">
+      <div class="mode-card" onclick="showOverlay()">
+        <div class="mode-label">Classic</div>
+        <div class="mode-title">365-0 Mode</div>
+        <div class="mode-desc">Draft with full stats visible — make informed picks.</div>
+      </div>
+      <div class="mode-card" onclick="showOverlay()">
+        <div class="mode-label">Advanced</div>
+        <div class="mode-title">LifeIQ™</div>
+        <div class="mode-desc">No stats. Just vibes. Trust your gut and survive.</div>
+      </div>
+    </div>
+
+    <button class="play-btn" onclick="showOverlay()">PLAY NOW</button>
+    <p class="play-hint">Free to play · No account needed</p>
+
+    <div class="stats-bar">
+      <div class="stat-cell">
+        <div class="stat-num">365</div>
+        <div class="stat-label">Days in Season</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-num">0</div>
+        <div class="stat-label">Losses Allowed</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-num">∞</div>
+        <div class="stat-label">Possible Rosters</div>
+      </div>
+    </div>
+
+    <footer>
+      <div class="footer-links">
+        <a href="#" onclick="showOverlay(); return false;">How to Play</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Contact</a>
+        <a href="https://x.com" target="_blank">𝕏</a>
+      </div>
+      <p class="footer-copy">
+        365-0.com is an independent project.<br />
+        © 2026 365-0.com. All rights reserved.
+      </p>
+    </footer>
+
+  </div>
+
+  <!-- PUNCHLINE OVERLAY -->
+  <div class="overlay" id="overlay" onclick="handleOverlayClick(event)">
+    <div class="punchline-card" id="punchline-card">
+      <span class="punchline-icon">🏆</span>
+      <h2>You're already playing</h2>
+      <div class="punchline-msg">It's called<br />Life.</div>
+      <p class="punchline-sub">365 days. No substitutions. No replays.<br />Hope your roster is built different.</p>
+      <button class="close-btn" onclick="closeOverlay()">close &amp; reflect</button>
+    </div>
+  </div>
+
+  <script>
+    function showOverlay() {
+      document.getElementById('overlay').classList.add('active');
+    }
+    function closeOverlay() {
+      document.getElementById('overlay').classList.remove('active');
+    }
+    function handleOverlayClick(e) {
+      if (e.target === document.getElementById('overlay')) closeOverlay();
+    }
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeOverlay();
+    });
+  </script>
+</body>
+</html>
